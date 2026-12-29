@@ -134,7 +134,7 @@ let a whole reactor run and report every failure at the end use `-fae`.
 - **Epsilon Runtime** — EVL model validation and transformation engine
 - **OSGi Framework** (1.8+) — runtime module system for the adapter bundle
 - **Apache Karaf 4.4.7** + **Pax Exam 4.13.5** — OSGi container and container test framework
-- **Maven** with CI-friendly versioning (`${revision}` = `1.0.5-SNAPSHOT`), **Surefire 3.5.1**, **JaCoCo 0.8.12**
+- **Maven** with CI-friendly versioning (`${revision}` = `1.0.5-SNAPSHOT`), **Surefire 3.5.1**, **JaCoCo 0.8.16**
 - **JUnit 5** — unit testing framework
 - **SLF4J 2.0.16** + **Logback 1.5.12** — logging
 - **Flatten Maven Plugin** — resolves `${revision}` into the deployed POM
