@@ -14,10 +14,10 @@ Verifies that the expression PSM adapter bundle installs and operates correctly 
 
 ### Requirement: Bundle Installation
 
-The adapter bundle SHALL install successfully in a Karaf 4.4.7 OSGi container with all required dependencies resolved.
+The adapter bundle SHALL install successfully in a Karaf 4.5.1 OSGi container with all required dependencies resolved.
 
 #### Scenario: Install adapter feature
-- **GIVEN** a Karaf 4.4.7 container with standard features installed
+- **GIVEN** a Karaf 4.5.1 container with standard features installed
 - **WHEN** the `hu.blackbelt.judo.meta.expression.adapter.psm.feature` is installed
 - **THEN** the bundle `hu.blackbelt.judo.meta.expression.model.adapter.psm` reaches ACTIVE state
 
