@@ -14,7 +14,7 @@ JUDO Expression PSM Adapter - An Eclipse/Tycho-based adapter project that:
 - Tycho 4.0.13 - Eclipse plugin build
 - Epsilon 2.8.0 - Model validation (EVL)
 - Zeta Framework - Java validation framework (to be integrated)
-- Apache Karaf 4.4.7 - OSGi container
+- Apache Karaf 4.5.1 - OSGi container
 - Pax Exam 4.13.5 - OSGi testing
 
 ## Project Conventions
