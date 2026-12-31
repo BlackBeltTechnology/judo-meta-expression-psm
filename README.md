@@ -27,7 +27,7 @@ graph TD
 | `adapter-psm` | eclipse-plugin | Core adapter: `PsmModelAdapter`, `PsmMeasureProvider`, `ExpressionValidatorOnPsm` |
 | `adapter-psm-test` | jar | JUnit 5 unit and integration tests |
 | `feature-adapter-psm` | eclipse-feature | Packages the plugin into an Eclipse feature for P2 distribution |
-| `osgi-itest` | jar | OSGi integration tests running in a Karaf 4.4.7 container via Pax Exam |
+| `osgi-itest` | jar | OSGi integration tests running in a Karaf 4.5.1 container via Pax Exam |
 | `site` | eclipse-repository | Builds the Eclipse P2 update site repository |
 
 ## Core Architecture
