@@ -76,7 +76,7 @@ order — `adapter-psm` produces the artifact every other module consumes.
 | `adapter-psm` | `…expression.model.adapter.psm`, `eclipse-plugin` | The entire shipped surface, one package `hu.blackbelt.judo.meta.expression.adapters.psm`, three classes: `PsmModelAdapter` (~756 lines — the 12-parameter `ModelAdapter` binding plus the mapped/unmapped transfer-object API), `PsmMeasureProvider` (~230 lines — namespace-walking measure/unit resolution with change notification), `ExpressionValidatorOnPsm` (EVL entry point). Tycho resolves its dependencies from `META-INF/MANIFEST.MF` `Import-Package` / `Require-Bundle`, not from `<dependencies>`. |
 | `adapter-psm-test` | `…expression.psm.model.test`, `jar` | JUnit 5, split across three packages. `adapters/psm/` drives the adapter itself — `PsmModelAdapterTest`, `PsmModelAdapterDimensionTest` (dimensional analysis), `PsmMeasureProviderTest`, `PsmMeasureSupportTest`, the `ExpressionPsmValidation*` suite (incl. a performance variant) over `AbstractExpressionPsmValidationTest` / `ValidatorType`, with fixtures from `PsmTestModelGenerator`. `runtime/` exercises whole-model scenarios — `MinimalPsmTest`, `FullPsmTest`, `IllegalPsmTest` (negative), `MeasuredTest`, backed by `ExpressionModelForTest` and `MinimalExpressionFactory`. `ExecutionContextOnPsmTest` covers Epsilon execution-context wiring. |
 | `feature-adapter-psm` | `…expression.adapter.psm.feature`, `eclipse-feature` | Installable Eclipse feature wrapping the adapter plugin for P2 distribution. Descriptor only — no sources. |
-| `osgi-itest` | `…expression.psm.osgi.test`, `jar` | Pax Exam 4.13.5 boots a real Apache Karaf 4.4.7 container and asserts the bundle resolves and works there (`ExpressionWithPSMAdapterBundleITest`, `KarafFeatureProvider`), provisioned by `src/test/resources/test-features.xml` with container config under `src/test/resources/etc/` (`org.ops4j.pax.logging.cfg`, `org.ops4j.pax.url.mvn.cfg`). Slower than the unit tests and needs network access for feature resolution. |
+| `osgi-itest` | `…expression.psm.osgi.test`, `jar` | Pax Exam 4.13.5 boots a real Apache Karaf 4.5.1 container and asserts the bundle resolves and works there (`ExpressionWithPSMAdapterBundleITest`, `KarafFeatureProvider`), provisioned by `src/test/resources/test-features.xml` with container config under `src/test/resources/etc/` (`org.ops4j.pax.logging.cfg`, `org.ops4j.pax.url.mvn.cfg`). Slower than the unit tests and needs network access for feature resolution. |
 | `site` | `…expression.psm.site`, `eclipse-repository` | Builds the P2 update site. `site/category.xml` publishes two categories — `psm_adapter` (`…adapter.psm.feature`) and `psm_adapters_source` (`…adapter.psm.feature.source`). |
 
 Unlike the ESM sibling there is **no JQL builder test module here** — JQL-over-PSM
@@ -133,7 +133,7 @@ let a whole reactor run and report every failure at the end use `-fae`.
 - **Eclipse Tycho 4.0.13** — builds the `eclipse-plugin` / `eclipse-feature` / `eclipse-repository` modules
 - **Epsilon Runtime** — EVL model validation and transformation engine
 - **OSGi Framework** (1.8+) — runtime module system for the adapter bundle
-- **Apache Karaf 4.4.7** + **Pax Exam 4.13.5** — OSGi container and container test framework
+- **Apache Karaf 4.5.1** + **Pax Exam 4.13.5** — OSGi container and container test framework
 - **Maven** with CI-friendly versioning (`${revision}` = `1.0.5-SNAPSHOT`), **Surefire 3.5.1**, **JaCoCo 0.8.16**
 - **JUnit 5** — unit testing framework
 - **SLF4J 2.0.16** + **Logback 1.5.12** — logging
@@ -186,7 +186,7 @@ the Tycho plugin) and familiarity with EMF/Ecore metamodeling concepts.
 4. **Do NOT modify build configuration files** — `pom.xml`, `feature.xml`, `MANIFEST.MF`, `category.xml` — without explicit approval; they drive artifact wiring and OSGi bundle resolution.
 5. **The entity/transfer type split is the contract.** `EntityType` + `PrimitiveTypedElement` / `ReferenceTypedElement` on the data side; `TransferObjectType` + `TransferAttribute` / `TransferObjectRelation` on the service side. Collapsing any pair breaks `getMappedEntityType`, `getAllMappedTransferObjectTypes` / `getAllUnmappedTransferObjectTypes` and `getEntityTypeOfTransferObjectRelationTarget`.
 6. **`ExpressionValidatorOnPsm` is the EVL path only.** Java/Zeta validation goes through `ExpressionZetaValidator` in the test module; do not fold it in here.
-7. **`osgi-itest` boots a real Karaf 4.4.7 container** — slower than unit tests and requires network access for feature resolution. Do not treat an `osgi-itest` failure as equivalent to a unit-test failure.
+7. **`osgi-itest` boots a real Karaf 4.5.1 container** — slower than unit tests and requires network access for feature resolution. Do not treat an `osgi-itest` failure as equivalent to a unit-test failure.
 8. **CI-friendly versioning is tooling-owned.** `${revision}` is flattened at build time; never hand-edit child POM versions.
 9. **Code style:** 4-space indentation, opening brace on the same line, JavaDoc on all public APIs.
 
